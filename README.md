@@ -15,7 +15,7 @@
 
 ## 배포
 
-GitHub Pages를 사용합니다. `main`에 push하면 `.github/workflows/pages.yml`이 정적 사이트를 배포합니다.
+GitHub Pages에서 `main` 브랜치의 루트(`/`)를 배포합니다.
 
 ## 원본 라이선스
 
