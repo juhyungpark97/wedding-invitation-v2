@@ -81,7 +81,8 @@
   .contacts.open { display: grid; }
   .contact-card { background: #fff6f6; border: 1px solid var(--line); border-radius: 14px; padding: 16px 10px; }
   .contact-card .who { font-size: 12px; color: var(--ink-soft); }
-  .contact-card .name { font-size: 15px; margin: 2px 0 10px; }
+  .contact-card .name { font-size: 15px; margin: 2px 0 4px; }
+  .contact-card .phone-number { font-size: 13px; color: var(--ink-soft); margin: 0 0 10px; }
   .contact-card .btns { display: flex; justify-content: center; gap: 10px; }
   .contact-card .btns a {
     width: 38px; height: 38px; border-radius: 50%; text-decoration: none;
@@ -368,8 +369,8 @@
    ★ 여기만 수정하면 됩니다 ★
 =================================================================== */
 const CONFIG = {
-  groom: { name: "박주형", phone: "" },
-  bride: { name: "김수영", phone: "" },
+  groom: { name: "박주형", phone: "010-6570-5232" },
+  bride: { name: "김수영", phone: "010-6821-0323" },
 
   // 예식 일시 (년, 월, 일, 시, 분)
   date: new Date(2027, 3, 18, 11, 0),   // ※ 월은 0부터: 3 = 4월
@@ -479,16 +480,18 @@ $("coverInfo").textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.g
 $("coverPlace").textContent = CONFIG.venue.name;
 $("footerNames").textContent = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name}의 결혼식에 초대합니다`;
 
-/* 연락하기: 예식장 전화번호를 바로 연결 */
-const contactPeople = [["예식장", CONFIG.venue]].filter(([, person]) => person.phone);
+/* 신랑·신부 연락처 */
+const contactPeople = [["신랑", CONFIG.groom], ["신부", CONFIG.bride]].filter(([, person]) => person.phone);
 if (contactPeople.length) {
   $("contactToggle").addEventListener("click", () => $("contacts").classList.toggle("open"));
   $("contacts").innerHTML = contactPeople.map(([who, person]) => `
     <div class="contact-card">
-      <p class="who">${who} 문의</p>
+      <p class="who">${who}</p>
       <p class="name">${person.name}</p>
+      <p class="phone-number">${person.phone}</p>
       <div class="btns">
-        <a href="tel:${person.phone}" aria-label="${who}에 전화하기">📞</a>
+        <a href="tel:${person.phone}" aria-label="${who}에게 전화하기">📞</a>
+        <a href="sms:${person.phone}" aria-label="${who}에게 문자하기">✉️</a>
       </div>
     </div>`).join("");
 } else {
@@ -617,6 +620,15 @@ $("shareBtn").addEventListener("click", async () => {
   });
   audio.addEventListener("play", sync);
   audio.addEventListener("pause", sync);
+  const stopWhenLeaving = () => {
+    wanted = false;
+    audio.pause();
+    sync();
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") stopWhenLeaving();
+  });
+  window.addEventListener("pagehide", stopWhenLeaving);
   sync();
   tryPlay();
   const kick = () => tryPlay();
