@@ -108,6 +108,13 @@
   .cd-item small { font-size: 10px; color: var(--ink-soft); letter-spacing: 1px; }
   .dday-msg { margin-top: 18px; font-size: 13.5px; color: var(--ink-soft); }
   .dday-msg b { color: var(--theme); font-weight: 700; }
+  .calendar-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .calendar-action {
+    min-height: 42px; display: flex; align-items: center; justify-content: center;
+    padding: 9px 8px; border: 1px solid var(--line); border-radius: 22px;
+    background: #fff6f6; color: var(--ink); font-family: inherit; font-size: 12px;
+    text-decoration: none; cursor: pointer;
+  }
 
   /* ---------- 갤러리 (페이지형 격자) ---------- */
   .gal-wrap { position: relative; }
@@ -296,6 +303,10 @@
     </table>
     <div class="countdown" id="countdown"></div>
     <p class="dday-msg" id="ddayMsg"></p>
+    <div class="calendar-actions">
+      <a class="calendar-action" id="googleCalendarBtn" target="_blank" rel="noopener">📅 Google 캘린더 저장</a>
+      <button class="calendar-action" id="downloadIcsBtn">📥 다른 캘린더 저장</button>
+    </div>
   </section>
 
   <!-- 갤러리 -->
@@ -530,6 +541,44 @@ for (let day = 1; day <= last; day++) {
 }
 html += "</tr>";
 $("calBody").innerHTML = html;
+
+/* 캘린더 저장: 2027-04-18 11:00–13:00 KST */
+const calendarStartUtc = "20270418T020000Z";
+const calendarEndUtc = "20270418T040000Z";
+const calendarTitle = "박주형 ♥ 김수영 결혼식";
+const calendarDetails = `2027년 4월 18일 일요일 오전 11시~오후 1시\n${CONFIG.venue.name}\n${CONFIG.venue.addr}\n청첩장: https://juhyungpark97.github.io/`;
+const googleCalendarUrl = new URL("https://calendar.google.com/calendar/render");
+for (const [key, value] of Object.entries({
+  action: "TEMPLATE",
+  text: calendarTitle,
+  dates: `${calendarStartUtc}/${calendarEndUtc}`,
+  details: calendarDetails,
+  location: `${CONFIG.venue.name}, ${CONFIG.venue.addr}`,
+  ctz: "Asia/Seoul",
+})) googleCalendarUrl.searchParams.set(key, value);
+$("googleCalendarBtn").href = googleCalendarUrl.toString();
+const escapeIcs = (value) => value.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+$("downloadIcsBtn").addEventListener("click", () => {
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Juhyung and Sooyoung//Wedding Invitation//KO",
+    "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+    "UID:wedding-20270418-juhyung-sooyoung@juhyungpark97.github.io",
+    `DTSTAMP:${stamp}`, `DTSTART:${calendarStartUtc}`, `DTEND:${calendarEndUtc}`,
+    `SUMMARY:${escapeIcs(calendarTitle)}`,
+    `LOCATION:${escapeIcs(`${CONFIG.venue.name}, ${CONFIG.venue.addr}`)}`,
+    `DESCRIPTION:${escapeIcs(calendarDetails)}`,
+    "URL:https://juhyungpark97.github.io/", "END:VEVENT", "END:VCALENDAR", "",
+  ].join("\r\n");
+  const fileUrl = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = fileUrl;
+  link.download = "박주형-김수영-결혼식.ics";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
+});
 
 /* 카운트다운 (숫자 텍스트만 갱신) */
 $("countdown").innerHTML = ["DAYS", "HOUR", "MIN", "SEC"]
