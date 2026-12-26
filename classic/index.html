@@ -612,14 +612,9 @@ document.addEventListener("click", (e) => {
   const btn = e.target.closest(".copy-btn");
   if (btn) copyText(btn.dataset.copy, "계좌번호가 복사되었습니다");
 });
-const invitationShare = {
-  title: document.title,
-  text: "박주형 ♥ 김수영 결혼식에 초대합니다",
-  url: "https://juhyungpark97.github.io/",
-};
-const messageBody = `${invitationShare.text} ${invitationShare.url}`;
-$("smsShare").href = `sms:?body=${encodeURIComponent(messageBody)}`;
-$("emailShare").href = `mailto:?subject=${encodeURIComponent(invitationShare.title)}&body=${encodeURIComponent(messageBody)}`;
+const invitationShare = { url: "https://juhyungpark97.github.io/" };
+$("smsShare").href = `sms:?body=${encodeURIComponent(invitationShare.url)}`;
+$("emailShare").href = `mailto:?body=${encodeURIComponent(invitationShare.url)}`;
 $("copyLinkBtn").addEventListener("click", () => copyText(invitationShare.url, "청첩장 링크가 복사되었습니다"));
 $("shareBtn").addEventListener("click", async () => {
   if (!navigator.share) {
