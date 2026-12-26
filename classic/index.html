@@ -72,11 +72,14 @@
   .invitation .break { height: 22px; }
   .invitation .name { font-size: 15px; margin: 4px 0; }
   .invitation .relation { color: var(--ink-soft); font-size: 13.5px; margin: 0 6px; }
-  .contact-btn {
-    margin-top: 26px; display: inline-block; border: none; cursor: pointer;
-    background: var(--theme); color: #fff; font-family: inherit; font-size: 14px;
-    padding: 11px 34px; border-radius: 24px;
+  .action-btn {
+    min-height: 42px; display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 16px; border: 1px solid var(--line); border-radius: 24px;
+    background: #fff6f6; color: var(--ink); font-family: inherit; font-size: 13px;
+    text-decoration: none; cursor: pointer;
   }
+  .action-btn:hover { background: var(--theme-bg); border-color: var(--alt); }
+  .contact-btn { margin-top: 26px; padding-inline: 28px; }
   .contacts { display: none; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 22px; }
   .contacts.open { display: grid; }
   .contact-card { background: #fff6f6; border: 1px solid var(--line); border-radius: 14px; padding: 16px 10px; }
@@ -84,11 +87,7 @@
   .contact-card .name { font-size: 15px; margin: 2px 0 4px; }
   .contact-card .phone-number { font-size: 13px; color: var(--ink-soft); margin: 0 0 10px; }
   .contact-card .btns { display: flex; justify-content: center; gap: 10px; }
-  .contact-card .btns a {
-    width: 38px; height: 38px; border-radius: 50%; text-decoration: none;
-    display: inline-flex; align-items: center; justify-content: center;
-    background: #fff; border: 1px solid var(--line); font-size: 15px;
-  }
+  .contact-card .btns a { min-width: 86px; }
 
   /* ---------- 달력 ---------- */
   .cal-title { font-size: 16px; margin-bottom: 2px; }
@@ -108,13 +107,8 @@
   .cd-item small { font-size: 10px; color: var(--ink-soft); letter-spacing: 1px; }
   .dday-msg { margin-top: 18px; font-size: 13.5px; color: var(--ink-soft); }
   .dday-msg b { color: var(--theme); font-weight: 700; }
-  .calendar-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-  .calendar-action {
-    min-height: 42px; display: flex; align-items: center; justify-content: center;
-    padding: 9px 8px; border: 1px solid var(--line); border-radius: 22px;
-    background: #fff6f6; color: var(--ink); font-family: inherit; font-size: 12px;
-    text-decoration: none; cursor: pointer;
-  }
+  .calendar-actions { margin-top: 18px; }
+  .calendar-action { width: 100%; }
 
   /* ---------- 갤러리 (페이지형 격자) ---------- */
   .gal-wrap { position: relative; }
@@ -181,10 +175,7 @@
     background: #fff6f6; margin-bottom: 14px; display: block;
   }
   .map-btns { display: flex; gap: 8px; }
-  .map-btns a {
-    flex: 1; padding: 11px 0; border-radius: 10px; text-decoration: none;
-    font-size: 13px; color: var(--ink); background: #fff6f6; border: 1px solid var(--line);
-  }
+  .map-btns a { flex: 1; padding-inline: 6px; border-radius: 22px; }
   .transport { margin-top: 26px; text-align: left; font-size: 13.5px; }
   .transport dt { color: var(--theme); font-size: 12.5px; letter-spacing: 1px; margin-top: 14px; }
   .transport dd { color: var(--ink-soft); margin-top: 2px; }
@@ -204,24 +195,17 @@
     text-align: left; gap: 10px; background: #fff;
   }
   .acc-row .info small { display: block; color: var(--ink-soft); font-size: 12px; }
-  .copy-btn {
-    flex-shrink: 0; border: none; background: var(--theme); color: #fff;
-    font-family: inherit; font-size: 12px; padding: 7px 14px; border-radius: 20px; cursor: pointer;
-  }
+  .copy-btn { flex-shrink: 0; min-height: 34px; font-size: 12px; padding: 6px 12px; }
 
   /* ---------- 푸터 ---------- */
   .share-card { padding: 30px 26px; }
   .share-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .share-btn {
-    width: 100%; display: inline-block; border: 1px solid var(--line); cursor: pointer;
-    background: #fff6f6; color: var(--ink); font-family: inherit; font-size: 13px;
-    padding: 12px 8px; border-radius: 24px;
-  }
+  .share-btn { width: 100%; padding-inline: 8px; }
   .share-fallback { margin-top: 14px; padding: 14px; border-radius: 14px; background: #fff6f6; }
   .share-fallback[hidden] { display: none; }
   .share-fallback p { font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
   .share-fallback-links { display: flex; justify-content: center; gap: 10px; }
-  .share-fallback-links a { color: var(--theme); font-size: 13px; padding: 8px 14px; border-radius: 18px; border: 1px solid var(--line); text-decoration: none; }
+  .share-fallback-links a { flex: 1; }
   .footer-names { margin-top: 16px; font-size: 12px; color: var(--ink-soft); }
 
   /* 배경음악 버튼 */
@@ -286,7 +270,7 @@
     <div class="break"></div>
     <div class="content">오셔서 저희의 시작을 지켜봐 주세요.</div>
     <div class="break"></div>
-    <button class="contact-btn" id="contactToggle">연락하기</button>
+    <button class="contact-btn action-btn" id="contactToggle">연락하기</button>
     <div class="contacts" id="contacts"></div>
   </section>
 
@@ -304,8 +288,7 @@
     <div class="countdown" id="countdown"></div>
     <p class="dday-msg" id="ddayMsg"></p>
     <div class="calendar-actions">
-      <a class="calendar-action" id="googleCalendarBtn" target="_blank" rel="noopener">📅 Google 캘린더 저장</a>
-      <button class="calendar-action" id="downloadIcsBtn">📥 다른 캘린더 저장</button>
+      <a class="calendar-action action-btn" id="googleCalendarBtn" target="_blank" rel="noopener">Google 캘린더 저장</a>
     </div>
   </section>
 
@@ -353,9 +336,9 @@
     <iframe class="map-embed" title="이라운지웨딩홀 서울대점 지도"
       loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <div class="map-btns">
-      <a id="mapKakao" target="_blank" rel="noopener">카카오맵</a>
-      <a id="mapNaver" target="_blank" rel="noopener">네이버지도</a>
-      <a id="mapTmap" target="_blank" rel="noopener">티맵</a>
+      <a class="action-btn" id="mapKakao" target="_blank" rel="noopener">카카오맵</a>
+      <a class="action-btn" id="mapNaver" target="_blank" rel="noopener">네이버지도</a>
+      <a class="action-btn" id="mapTmap" target="_blank" rel="noopener">티맵</a>
     </div>
     <dl class="transport">
       <dt>지하철 · 버스</dt>
@@ -374,14 +357,14 @@
   <!-- 공유 -->
   <section class="card share-card fade">
     <div class="share-actions">
-      <button class="share-btn" id="shareBtn">📤 공유하기</button>
-      <button class="share-btn copy-link-btn" id="copyLinkBtn">🔗 링크 복사</button>
+      <button class="share-btn action-btn" id="shareBtn">공유하기</button>
+      <button class="share-btn action-btn copy-link-btn" id="copyLinkBtn">링크 복사</button>
     </div>
     <div class="share-fallback" id="shareFallback" hidden>
       <p>이 기기에서는 공유 메뉴를 열 수 없어요. 문자나 이메일로 보낼 수 있습니다.</p>
       <div class="share-fallback-links">
-        <a id="smsShare">문자 보내기</a>
-        <a id="emailShare">이메일 보내기</a>
+        <a class="action-btn" id="smsShare">문자 보내기</a>
+        <a class="action-btn" id="emailShare">이메일 보내기</a>
       </div>
     </div>
     <p class="footer-names" id="footerNames"></p>
@@ -517,8 +500,8 @@ if (contactPeople.length) {
       <p class="name">${person.name}</p>
       <p class="phone-number">${person.phone}</p>
       <div class="btns">
-        <a href="tel:${person.phone}" aria-label="${who}에게 전화하기">📞</a>
-        <a href="sms:${person.phone}" aria-label="${who}에게 문자하기">✉️</a>
+        <a class="action-btn" href="tel:${person.phone}" aria-label="${who}에게 전화하기">전화하기</a>
+        <a class="action-btn" href="sms:${person.phone}" aria-label="${who}에게 문자하기">문자하기</a>
       </div>
     </div>`).join("");
 } else {
@@ -557,29 +540,6 @@ for (const [key, value] of Object.entries({
   ctz: "Asia/Seoul",
 })) googleCalendarUrl.searchParams.set(key, value);
 $("googleCalendarBtn").href = googleCalendarUrl.toString();
-const escapeIcs = (value) => value.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-$("downloadIcsBtn").addEventListener("click", () => {
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-  const ics = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Juhyung and Sooyoung//Wedding Invitation//KO",
-    "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
-    "UID:wedding-20270418-juhyung-sooyoung@juhyungpark97.github.io",
-    `DTSTAMP:${stamp}`, `DTSTART:${calendarStartUtc}`, `DTEND:${calendarEndUtc}`,
-    `SUMMARY:${escapeIcs(calendarTitle)}`,
-    `LOCATION:${escapeIcs(`${CONFIG.venue.name}, ${CONFIG.venue.addr}`)}`,
-    `DESCRIPTION:${escapeIcs(calendarDetails)}`,
-    "URL:https://juhyungpark97.github.io/", "END:VEVENT", "END:VCALENDAR", "",
-  ].join("\r\n");
-  const fileUrl = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = fileUrl;
-  link.download = "박주형-김수영-결혼식.ics";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
-});
-
 /* 카운트다운 (숫자 텍스트만 갱신) */
 $("countdown").innerHTML = ["DAYS", "HOUR", "MIN", "SEC"]
   .map((l) => `<div class="cd-item"><b>0</b><small>${l}</small></div>`).join("");
@@ -623,7 +583,7 @@ $("accounts").innerHTML = accountGroups.map(({ title, entries }) => `
     ${entries.map((entry) => entry.num
       ? `<div class="acc-row">
           <div class="info">${entry.bank ? `${entry.bank} ` : ""}${entry.num}<small>${entry.relation ? `${entry.relation} ` : ""}${entry.holder}</small></div>
-          <button class="copy-btn" data-copy="${entry.bank ? `${entry.bank} ` : ""}${entry.num}">복사</button>
+          <button class="copy-btn action-btn" data-copy="${entry.bank ? `${entry.bank} ` : ""}${entry.num}">복사</button>
         </div>`
       : `<div class="acc-row"><div class="info">${entry.holder}<small>${entry.relation} · 계좌번호 미기재</small></div></div>`
     ).join("")}
