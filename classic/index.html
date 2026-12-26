@@ -237,7 +237,7 @@
 <link rel="preload" as="image" href="../photos/main2.webp" fetchpriority="high" />
 </head>
 <body>
-<audio id="bgm" src="../music/classic.m4a" loop preload="none"></audio>
+<audio id="bgm" src="../music/classic.m4a?v=20261226-1" loop preload="none"></audio>
 <button class="bgm-btn off" id="bgmBtn" aria-label="배경음악 켜기/끄기">♪</button>
 <canvas id="petals"></canvas>
 <div class="card-view">
@@ -357,7 +357,7 @@
       </div>
     </div>
     <p class="footer-names" id="footerNames"></p>
-    <p class="bgm-credit">BGM: Echoes of Home — Scott Buckley (scottbuckley.com.au) / CC BY 4.0</p>
+    <p class="bgm-credit">BGM: Handel — Harp Concerto in B-flat major (Berliner Philharmoniker)</p>
   </section>
 
 </div>
@@ -628,7 +628,7 @@ $("shareBtn").addEventListener("click", async () => {
 (() => {
   const audio = document.getElementById("bgm");
   const btn = document.getElementById("bgmBtn");
-  audio.volume = 0.5;
+  audio.volume = 0.8;
   let wanted = true;
   const sync = () => btn.classList.toggle("off", audio.paused);
   const tryPlay = () => { if (wanted) audio.play().then(sync).catch(() => {}); };
