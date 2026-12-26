@@ -1,22 +1,11 @@
-# 주형 & 수영 모바일 청첩장
+# 박주형 & 김수영 모바일 청첩장
 
-모바일에서 보기 편하게 만든 정적 청첩장입니다. 첫 화면에서 여섯 가지 디자인을 고를 수 있고, 테마별 주소로 바로 열 수도 있습니다.
+클래식 테마를 사용하는 모바일 청첩장입니다.
 
-- [별빛](star/)
-- [바다](sunsin/)
-- [클래식](classic/)
-- [동화](dream/)
-- [와풍](japan/)
-- [개발자](dev/)
+- [청첩장 열기](classic/)
+- 예식: 2027년 4월 18일 일요일 오전 11시~오후 1시
+- 장소: 이라운지웨딩홀 서울대점, 서울대학교 엔지니어하우스 310동
 
-## 사진
+`photos/main.webp`는 커버 사진이고 `photos/gallery/`는 갤러리 사진입니다. 배경 음악은 `music/classic.m4a`를 사용합니다.
 
-`photos/main.webp`와 `photos/main-night.webp`가 커버 사진이고, `photos/gallery/p01.webp`부터 `p11.webp`까지가 갤러리입니다. 사진은 기존 청첩장에 사용한 최적화 WebP 파일을 사용합니다.
-
-## 배포
-
-GitHub Pages에서 `main` 브랜치의 루트(`/`)를 배포합니다.
-
-## 원본 라이선스
-
-테마 구조와 일부 프론트엔드 코드는 [naturalflavo/mobile-wedding-invitation](https://github.com/naturalflavo/mobile-wedding-invitation)에서 가져와 이 청첩장에 맞게 수정했습니다. 원본의 MIT 라이선스와 저작권 고지는 [LICENSE](LICENSE)에 포함되어 있습니다.
+테마 구조와 일부 코드는 [naturalflavo/mobile-wedding-invitation](https://github.com/naturalflavo/mobile-wedding-invitation)에서 가져와 수정했습니다. 원본 MIT 라이선스 고지는 [LICENSE](LICENSE)에 있습니다. 음악은 Scott Buckley의 “Echoes Of Home”이며, 페이지에 CC BY 4.0 출처 표기를 유지합니다.

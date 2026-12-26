@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="color-scheme" content="only light" />
 <meta name="darkreader-lock" />
-<title>주형 ♥ 수영 결혼합니다</title>
-<meta property="og:title" content="주형 ♥ 수영 결혼합니다" />
-<meta property="og:description" content="2024년 8월 24일 토요일 오후 1시, 서울대학교 연구공원 웨딩홀" />
+<title>박주형 ♥ 김수영 결혼식에 초대합니다</title>
+<meta property="og:title" content="박주형 ♥ 김수영 결혼식에 초대합니다" />
+<meta property="og:description" content="2027년 4월 18일 일요일 오전 11시~오후 1시, 이라운지웨딩홀 서울대점" />
 <meta property="og:image" content="https://juhyungpark97.github.io/wedding-invitation-v2/photos/main.jpg" />
 <meta property="og:url" content="https://juhyungpark97.github.io/wedding-invitation-v2/classic/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -262,7 +262,7 @@
   <!-- 인사말 -->
   <section class="card invitation fade">
     <h2 class="english">Invitation</h2>
-    <div class="content">시월의 맑은 토요일 아침,</div>
+    <div class="content">따스한 봄날,</div>
     <div class="content">소중한 분들을 모시고</div>
     <div class="content">저희 두 사람, 하나의 약속을 하려 합니다.</div>
     <div class="break"></div>
@@ -272,7 +272,6 @@
     <div class="break"></div>
     <div class="content">오셔서 저희의 시작을 지켜봐 주세요.</div>
     <div class="break"></div>
-    <div id="parents"></div>
     <button class="contact-btn" id="contactToggle">연락하기</button>
     <div class="contacts" id="contacts"></div>
   </section>
@@ -332,7 +331,8 @@
     <h2 class="english">Location</h2>
     <p class="venue-name" id="venueName"></p>
     <p class="venue-addr" id="venueAddr"></p>
-    <iframe class="map-embed" title="서울대학교 연구공원 웨딩홀 지도"
+    <p class="venue-phone">예식장 문의 <a href="tel:02-875-7761">02-875-7761</a></p>
+    <iframe class="map-embed" title="이라운지웨딩홀 서울대점 지도"
       loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <div class="map-btns">
       <a id="mapKakao" target="_blank" rel="noopener">카카오맵</a>
@@ -340,22 +340,16 @@
       <a id="mapTmap" target="_blank" rel="noopener">티맵</a>
     </div>
     <dl class="transport">
-      <dt>지하철</dt>
-      <dd>1·2호선 시청역 5번 출구 도보 3분</dd>
-      <dt>버스</dt>
-      <dd>간선·지선 다수<br />시청 정류장 하차</dd>
+      <dt>지하철 · 버스</dt>
+      <dd>낙성대역 4번 출구에서 관악 02-1번을 타고 제2공학관 종점 하차<br />서울대입구역 3번 출구에서 5511번 또는 5513번을 타고 제2공학관 종점 하차</dd>
       <dt>자가용 · 주차</dt>
-      <dd>건물 지하주차장 이용<br />하객 2시간 무료</dd>
+      <dd>내비게이션에서 이라운지 서울대점을 검색해 주세요.<br />주차 가능 여부와 요금은 예식장에 문의해 주세요.</dd>
     </dl>
   </section>
 
   <!-- 마음 전하실 곳 -->
   <section class="card fade">
     <h2 class="english">Thanks to</h2>
-    <p class="acc-note">
-      참석이 어려우신 분들을 위해<br />계좌번호를 기재하였습니다.<br />
-      너그러운 마음으로 양해 부탁드립니다.
-    </p>
     <div id="accounts"></div>
   </section>
 
@@ -374,21 +368,26 @@
    ★ 여기만 수정하면 됩니다 ★
 =================================================================== */
 const CONFIG = {
-  groom: { name: "박주형", father: "남현태", mother: "김현영", order: "차남", phone: "" },
-  bride: { name: "김수영", father: "정상원", mother: "박윤정", order: "장녀", phone: "" },
+  groom: { name: "박주형", phone: "" },
+  bride: { name: "김수영", phone: "" },
 
   // 예식 일시 (년, 월, 일, 시, 분)
-  date: new Date(2024, 7, 24, 13, 0),   // ※ 월은 0부터: 9 = 10월
+  date: new Date(2027, 3, 18, 11, 0),   // ※ 월은 0부터: 3 = 4월
+  endDate: new Date(2027, 3, 18, 13, 0),
 
   venue: {
-    name: "서울대학교 연구공원 웨딩홀",
-    addr: "서울시 관악구 관악로 1, 연구공원 본관 1층",
-    mapQuery: "서울시 관악구 관악로 1, 연구공원 본관 1층",           // 지도 앱 검색어
+    name: "이라운지웨딩홀 서울대점",
+    addr: "서울특별시 관악구 관악로 1, 서울대학교 엔지니어하우스 310동",
+    mapQuery: "서울특별시 관악구 관악로 1, 서울대학교 엔지니어하우스 310동",           // 지도 앱 검색어
   },
 
   accounts: {
-    groom: [],
-    bride: [],
+    groom: [{ bank: "신한은행", num: "110-453-172418", holder: "박주형" }],
+    bride: [
+      { relation: "신부", holder: "김수영" },
+      { relation: "신부 아버지", holder: "김정태" },
+      { relation: "어머니", holder: "조은숙" },
+    ],
   },
 };
 /* =================================================================== */
@@ -473,29 +472,28 @@ $("groomName").textContent = CONFIG.groom.name;
 $("brideName").textContent = CONFIG.bride.name;
 const hour12 = d.getHours() > 12 ? d.getHours() - 12 : d.getHours();
 const ampm = d.getHours() >= 12 ? "오후" : "오전";
-$("coverInfo").textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${week[d.getDay()]}요일 ${ampm} ${hour12}시${d.getMinutes() ? " " + d.getMinutes() + "분" : ""}`;
+const endHour = CONFIG.endDate.getHours() > 12 ? CONFIG.endDate.getHours() - 12 : CONFIG.endDate.getHours();
+const endAmpm = CONFIG.endDate.getHours() >= 12 ? "오후" : "오전";
+$("coverInfo").textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${week[d.getDay()]}요일 ${ampm} ${hour12}시${d.getMinutes() ? " " + d.getMinutes() + "분" : ""} ~ ${endAmpm} ${endHour}시${CONFIG.endDate.getMinutes() ? " " + CONFIG.endDate.getMinutes() + "분" : ""}`;
 $("coverPlace").textContent = CONFIG.venue.name;
 $("footerNames").textContent = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name}의 결혼식에 초대합니다`;
 
-/* 혼주 */
-$("parents").innerHTML = `
-  <div class="name">${CONFIG.groom.father} · ${CONFIG.groom.mother}<span class="relation">의 ${CONFIG.groom.order}</span><b>${CONFIG.groom.name.slice(1)}</b></div>
-  <div class="name">${CONFIG.bride.father} · ${CONFIG.bride.mother}<span class="relation">의 ${CONFIG.bride.order}</span><b>${CONFIG.bride.name.slice(1)}</b></div>`;
-
-/* 연락하기 토글 */
-$("contactToggle").addEventListener("click", () => {
-  $("contacts").classList.toggle("open");
-});
-$("contacts").innerHTML = [["신랑", CONFIG.groom], ["신부", CONFIG.bride]]
-  .map(([who, p]) => `
-  <div class="contact-card">
-    <p class="who">${who}</p>
-    <p class="name">${p.name}</p>
-    <div class="btns">
-      <a href="tel:${p.phone}" aria-label="${who}에게 전화">📞</a>
-      <a href="sms:${p.phone}" aria-label="${who}에게 문자">✉️</a>
-    </div>
-  </div>`).join("");
+/* 연락처가 입력된 경우에만 연락 버튼 표시 */
+const contactPeople = [["신랑", CONFIG.groom], ["신부", CONFIG.bride]].filter(([, person]) => person.phone);
+if (contactPeople.length) {
+  $("contactToggle").addEventListener("click", () => $("contacts").classList.toggle("open"));
+  $("contacts").innerHTML = contactPeople.map(([who, person]) => `
+    <div class="contact-card">
+      <p class="who">${who}</p>
+      <p class="name">${person.name}</p>
+      <div class="btns">
+        <a href="tel:${person.phone}" aria-label="${who}에게 전화">📞</a>
+        <a href="sms:${person.phone}" aria-label="${who}에게 문자">✉️</a>
+      </div>
+    </div>`).join("");
+} else {
+  $("contactToggle").hidden = true;
+}
 
 /* 달력 */
 $("calTitle").textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${week[d.getDay()]}요일`;
@@ -541,19 +539,26 @@ $("venueAddr").textContent = CONFIG.venue.addr;
 const q = encodeURIComponent(CONFIG.venue.mapQuery);
 document.querySelector(".map-embed").src = `https://maps.google.com/maps?q=${q}&hl=ko&z=16&output=embed`;
 $("mapKakao").href = `https://map.kakao.com/link/search/${q}`;
-$("mapNaver").href = `https://map.naver.com/v5/search/${q}`;
+$("mapNaver").href = "https://map.naver.com/p/entry/place/1807172929";
 $("mapTmap").href = `https://tmap.life/route?goalname=${q}`;
 
-/* 계좌 */
-$("accounts").innerHTML = [["신랑측", CONFIG.accounts.groom], ["신부측", CONFIG.accounts.bride]]
-  .map(([title, list], i) => `
+
+
+/* 계좌 안내 */
+const accountGroups = [
+  { title: "신랑측", entries: CONFIG.accounts.groom },
+  { title: "신부측", entries: CONFIG.accounts.bride },
+].filter(({ entries }) => entries.length);
+$("accounts").innerHTML = accountGroups.map(({ title, entries }) => `
   <details class="acc">
     <summary>${title} 계좌번호</summary>
-    ${list.map(a => `
-      <div class="acc-row">
-        <div class="info">${a.bank} ${a.num}<small>${a.holder}</small></div>
-        <button class="copy-btn" data-copy="${a.bank} ${a.num} ${a.holder}">복사</button>
-      </div>`).join("")}
+    ${entries.map((entry) => entry.bank && entry.num
+      ? `<div class="acc-row">
+          <div class="info">${entry.bank} ${entry.num}<small>${entry.holder}</small></div>
+          <button class="copy-btn" data-copy="${entry.bank} ${entry.num}">복사</button>
+        </div>`
+      : `<div class="acc-row"><div class="info">${entry.holder}<small>${entry.relation} · 계좌번호 미기재</small></div></div>`
+    ).join("")}
   </details>`).join("");
 
 /* 복사 & 토스트 */
