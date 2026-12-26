@@ -386,9 +386,9 @@ const CONFIG = {
   accounts: {
     groom: [{ bank: "신한은행", num: "110-453-172418", holder: "박주형" }],
     bride: [
-      { relation: "신부", holder: "김수영" },
-      { relation: "신부 아버지", holder: "김정태" },
-      { relation: "어머니", holder: "조은숙" },
+      { relation: "신부", holder: "김수영", num: "0000000" },
+      { relation: "신부 아버지", holder: "김정태", num: "0000000" },
+      { relation: "신부 어머니", holder: "조은숙", num: "0000000" },
     ],
   },
 };
@@ -555,10 +555,10 @@ const accountGroups = [
 $("accounts").innerHTML = accountGroups.map(({ title, entries }) => `
   <details class="acc">
     <summary>${title} 계좌번호</summary>
-    ${entries.map((entry) => entry.bank && entry.num
+    ${entries.map((entry) => entry.num
       ? `<div class="acc-row">
-          <div class="info">${entry.bank} ${entry.num}<small>${entry.holder}</small></div>
-          <button class="copy-btn" data-copy="${entry.bank} ${entry.num}">복사</button>
+          <div class="info">${entry.bank ? `${entry.bank} ` : ""}${entry.num}<small>${entry.relation ? `${entry.relation} ` : ""}${entry.holder}</small></div>
+          <button class="copy-btn" data-copy="${entry.bank ? `${entry.bank} ` : ""}${entry.num}">복사</button>
         </div>`
       : `<div class="acc-row"><div class="info">${entry.holder}<small>${entry.relation} · 계좌번호 미기재</small></div></div>`
     ).join("")}
