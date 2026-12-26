@@ -380,6 +380,8 @@ const CONFIG = {
     phone: "02-875-7761",
     addr: "서울특별시 관악구 관악로 1, 서울대학교 엔지니어하우스 310동",
     mapQuery: "서울특별시 관악구 관악로 1, 서울대학교 엔지니어하우스 310동",           // 지도 앱 검색어
+    lat: 37.448537,
+    lng: 126.950956,
   },
 
   accounts: {
@@ -564,7 +566,20 @@ const q = encodeURIComponent(CONFIG.venue.mapQuery);
 document.querySelector(".map-embed").src = `https://maps.google.com/maps?q=${q}&hl=ko&z=16&output=embed`;
 $("mapKakao").href = `https://map.kakao.com/link/search/${q}`;
 $("mapNaver").href = "https://map.naver.com/p/entry/place/1807172929";
-$("mapTmap").href = `https://tmap.life/route?goalname=${q}`;
+const tmapName = encodeURIComponent(CONFIG.venue.name);
+const { lat, lng } = CONFIG.venue;
+const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isAndroid = /Android/i.test(navigator.userAgent);
+$("mapTmap").href = isIOS
+  ? `tmap://route?rGoName=${tmapName}&rGoX=${lng}&rGoY=${lat}`
+  : `tmap://route?referrer=com.skt.Tmap&goalname=${tmapName}&goalx=${lng}&goaly=${lat}`;
+$("mapTmap").removeAttribute("target");
+$("mapTmap").addEventListener("click", (e) => {
+  if (!isIOS && !isAndroid) {
+    e.preventDefault();
+    toast("티맵 길찾기는 모바일에서 이용할 수 있습니다");
+  }
+});
 
 
 
