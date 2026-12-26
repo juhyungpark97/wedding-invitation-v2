@@ -37,6 +37,7 @@
   }
   /* 꽃잎 캔버스 */
   #petals { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+  body.lightbox-open #petals { display: none; }
 
   .card-view { position: relative; z-index: 1; max-width: 430px; margin: 0 auto; padding: 14px 12px calc(48px + env(safe-area-inset-bottom)); }
   .card {
@@ -307,13 +308,6 @@
         <button id="galNext" aria-label="다음 사진들">›</button>
       </div>
     </div>
-    <div class="lightbox" id="lightbox">
-      <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
-      <button class="lb-prev" id="lbPrev" aria-label="이전 사진">‹</button>
-      <img id="lbImg" src="" alt="" />
-      <button class="lb-next" id="lbNext" aria-label="다음 사진">›</button>
-      <p class="lb-count" id="lbCount"></p>
-    </div>
   </section>
 
   <!-- 오시는 길 -->
@@ -360,6 +354,13 @@
     <p class="bgm-credit">BGM: Handel — Harp Concerto in B-flat major (Berliner Philharmoniker)</p>
   </section>
 
+</div>
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
+  <button class="lb-prev" id="lbPrev" aria-label="이전 사진">‹</button>
+  <img id="lbImg" src="" alt="" />
+  <button class="lb-next" id="lbNext" aria-label="다음 사진">›</button>
+  <p class="lb-count" id="lbCount"></p>
 </div>
 <div id="toast"></div>
 
@@ -462,13 +463,12 @@ const CONFIG = {
     petals.forEach(p => p.tick());
     rafId = requestAnimationFrame(loop);
   }
-  const start = () => { if (!rafId) rafId = requestAnimationFrame(loop); };
+  const start = () => { if (!rafId && !document.hidden && !document.body.classList.contains("lightbox-open")) rafId = requestAnimationFrame(loop); };
   const stop = () => { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } };
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop();
-    else start();
-  });
-  start();
+  const sync = () => { if (document.hidden || document.body.classList.contains("lightbox-open")) stop(); else start(); };
+  document.addEventListener("visibilitychange", sync);
+  document.addEventListener("petals:sync", sync);
+  sync();
 })();
 
 const $ = (id) => document.getElementById(id);
@@ -727,9 +727,16 @@ $("shareBtn").addEventListener("click", async () => {
     if (!im) return;
     show(+im.dataset.i);
     box.classList.add("open");
+    document.body.classList.add("lightbox-open");
     document.body.style.overflow = "hidden";
+    document.dispatchEvent(new Event("petals:sync"));
   });
-  const close = () => { box.classList.remove("open"); document.body.style.overflow = ""; };
+  const close = () => {
+    box.classList.remove("open");
+    document.body.classList.remove("lightbox-open");
+    document.body.style.overflow = "";
+    document.dispatchEvent(new Event("petals:sync"));
+  };
   document.getElementById("lbClose").addEventListener("click", close);
   document.getElementById("lbPrev").addEventListener("click", (e) => { e.stopPropagation(); show(cur - 1); });
   document.getElementById("lbNext").addEventListener("click", (e) => { e.stopPropagation(); show(cur + 1); });
