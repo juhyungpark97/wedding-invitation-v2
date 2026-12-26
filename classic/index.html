@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="only light" />
 <meta name="darkreader-lock" />
 <title>박주형 ♥ 김수영 결혼식에 초대합니다</title>
+<meta property="og:type" content="website" />
 <meta property="og:title" content="박주형 ♥ 김수영 결혼식에 초대합니다" />
 <meta property="og:description" content="2027년 4월 18일 일요일 오전 11시, 이라운지웨딩홀 서울대점" />
 <meta property="og:image" content="https://juhyungpark97.github.io/wedding-invitation-v2/photos/main.jpg?v=20261226-3" />
@@ -131,6 +132,7 @@
     display: flex; align-items: center; justify-content: center;
     gap: 16px; margin-top: 16px;
   }
+  .gal-nav[hidden] { display: none; }
   .gal-nav button {
     width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
     background: transparent; color: inherit; font-size: 17px; cursor: pointer;
@@ -232,7 +234,7 @@
   }
   #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
-<link rel="preload" as="image" href="../photos/main2.webp" />
+<link rel="preload" as="image" href="../photos/main2.webp" fetchpriority="high" />
 </head>
 <body>
 <audio id="bgm" src="../music/classic.m4a" loop preload="none"></audio>
@@ -245,7 +247,7 @@
     <div class="wedding-date" id="coverDate"></div>
     <div class="day-of-week" id="coverDow"></div>
     <div class="image-wrapper">
-      <img src="../photos/main2.webp" alt="박주형과 김수영" />
+      <img src="../photos/main2.webp" alt="박주형과 김수영" width="1067" height="1600" fetchpriority="high" decoding="async" />
     </div>
     <div class="subtitle">Save the date for the wedding of</div>
     <div class="names">
@@ -299,24 +301,11 @@
       <div class="gal-viewport">
         <div class="gal-track" id="galTrack"></div>
       </div>
-      <div class="gal-nav">
+      <div class="gal-nav" id="galNav">
         <button id="galPrev" aria-label="이전 사진들">‹</button>
         <span class="gal-page-num" id="galNum"></span>
         <button id="galNext" aria-label="다음 사진들">›</button>
       </div>
-    </div>
-    <div id="galSource" hidden>
-        <img src="../photos/gallery/p01.webp" alt="" loading="lazy" data-i="0" />
-        <img src="../photos/gallery/p02.webp" alt="" loading="lazy" data-i="1" />
-        <img src="../photos/gallery/p03.webp" alt="" loading="lazy" data-i="2" />
-        <img src="../photos/gallery/p04.webp" alt="" loading="lazy" data-i="3" />
-        <img src="../photos/gallery/p05.webp" alt="" loading="lazy" data-i="4" />
-        <img src="../photos/gallery/p06.webp" alt="" loading="lazy" data-i="5" />
-        <img src="../photos/gallery/p07.webp" alt="" loading="lazy" data-i="6" />
-        <img src="../photos/gallery/p08.webp" alt="" loading="lazy" data-i="7" />
-        <img src="../photos/gallery/p09.webp" alt="" loading="lazy" data-i="8" />
-        <img src="../photos/gallery/p10.webp" alt="" loading="lazy" data-i="9" />
-        <img src="../photos/gallery/p11.webp" alt="" loading="lazy" data-i="10" />
     </div>
     <div class="lightbox" id="lightbox">
       <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
@@ -455,6 +444,7 @@ const CONFIG = {
     }
   }
 
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let petals = [];
   const resize = () => {
     canvas.width = window.innerWidth;
@@ -464,11 +454,19 @@ const CONFIG = {
   resize();
   let rt;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 200); });
-  (function loop() {
+  let rafId = 0;
+  function loop() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     petals.forEach(p => p.tick());
-    requestAnimationFrame(loop);
-  })();
+    rafId = requestAnimationFrame(loop);
+  }
+  const start = () => { if (!rafId) rafId = requestAnimationFrame(loop); };
+  const stop = () => { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } };
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+  start();
 })();
 
 const $ = (id) => document.getElementById(id);
@@ -658,18 +656,18 @@ $("shareBtn").addEventListener("click", async () => {
   window.addEventListener("click", kick, { once: true });
 })();
 
-/* 갤러리: 10장씩 페이지 + 라이트박스 */
+/* 갤러리: 12장씩 페이지 + 라이트박스 */
 (() => {
-  const source = document.getElementById("galSource");
-  if (!source) return;
-  const srcs = [...source.querySelectorAll("img")].map(i => i.getAttribute("src"));
+  const srcs = Array.from({ length: 11 }, (_, i) => `../photos/gallery/p${String(i + 1).padStart(2, "0")}.webp`);
   const PER = 12;
   const pages = Math.ceil(srcs.length / PER);
   const track = document.getElementById("galTrack");
+  const nav = document.getElementById("galNav");
+  if (nav && pages <= 1) nav.hidden = true;
 
   track.innerHTML = Array.from({ length: pages }, (_, p) => {
     const items = srcs.slice(p * PER, (p + 1) * PER)
-      .map((s, k) => `<img src="${s}" alt="" loading="lazy" data-i="${p * PER + k}" />`).join("");
+      .map((s, k) => `<img src="${s}" alt="" loading="lazy" decoding="async" data-i="${p * PER + k}" />`).join("");
     return `<div class="gal-page">${items}</div>`;
   }).join("");
 
@@ -740,77 +738,6 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("show"); io.unobserve(en.target); } });
 }, { threshold: 0.1 });
 document.querySelectorAll(".fade").forEach((el) => io.observe(el));
-
-/* 이스터에그: 푸터 문구를 3번 톡톡 → 개발자 편으로.
-   빛이 스치는 반짝임 + 깜빡이는 >_ 커서로 "눌러보고 싶게" 만든다. */
-(() => {
-  const el = document.getElementById("footerNames");
-  if (!el) return;
-  el.style.userSelect = "none";
-  el.style.webkitTapHighlightColor = "transparent";
-  el.style.cursor = "pointer";
-
-  // 배경 밝기로 반짝임 색을 정한다.
-  // (글자색으로 판단하면 흰 배경 테마에서 흰빛이 골라져 글자가 사라져 보인다)
-  let node = el, bg = "";
-  while (node && node !== document.documentElement) {
-    const c = getComputedStyle(node).backgroundColor;
-    if (c && !/^rgba\(0,\s*0,\s*0,\s*0\)$|transparent/.test(c)) { bg = c; break; }
-    node = node.parentElement;
-  }
-  const rgb = (bg.match(/\d+/g) || [255, 255, 255]).map(Number);
-  const lum = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
-  const shine = lum < 0.5 ? "#ffffff" : "#d4a017";   // 어두운 배경=흰빛, 밝은 배경=금빛
-
-  const st = document.createElement("style");
-  st.textContent =
-    "@keyframes devblink{50%{opacity:0}}" +
-    "@keyframes devshine{0%{background-position:0 0}100%{background-position:166.667% 0}}" +
-    ".devtap{display:inline-block;position:relative}" +
-    ".devcur{display:inline-block;margin-left:6px;opacity:.75;" +
-      "font-family:ui-monospace,Menlo,Consolas,monospace;" +
-      /* 부모의 투명 채움을 물려받지 않도록 커서는 직접 칠한다 */
-      "-webkit-text-fill-color:currentColor;color:inherit;" +
-      "animation:devblink 1.15s steps(1) infinite}" +
-    "@supports ((-webkit-background-clip:text) or (background-clip:text)){" +
-      ".devtap{background-image:linear-gradient(100deg," +
-        "currentColor 38%," + shine + " 50%,currentColor 62%);" +
-      "background-size:250% 100%;" +   /* no-repeat 이면 덮이지 않는 글자가 투명해진다 */
-      "-webkit-background-clip:text;background-clip:text;" +
-      "-webkit-text-fill-color:transparent;" +
-      "animation:devshine 2.8s linear infinite}}" +
-    "@media (prefers-reduced-motion: reduce){" +
-      ".devtap{animation:none;-webkit-text-fill-color:currentColor}" +
-      ".devcur{animation:none}}";
-  document.head.appendChild(st);
-
-  // 문구 전체를 반짝임 대상으로 감싼다
-  const wrap = document.createElement("span");
-  wrap.className = "devtap";
-  while (el.firstChild) wrap.appendChild(el.firstChild);
-  const cur = document.createElement("span");
-  cur.className = "devcur";
-  cur.textContent = ">_";
-  cur.setAttribute("aria-hidden", "true");
-  wrap.appendChild(cur);
-  el.appendChild(wrap);
-
-  const NEED = 3;
-  let n = 0, last = 0;
-  el.addEventListener("click", () => {
-    const now = Date.now();
-    if (now - last > 1500) n = 0;
-    last = now;
-    n++;
-    if (n >= NEED) {
-      n = 0;
-      toast(">_ 개발자 편으로 이동합니다");
-      setTimeout(() => { location.href = "../dev/"; }, 900);
-    } else {
-      toast(">_ " + (NEED - n) + "번 더");
-    }
-  });
-})();
 </script>
 </body>
 </html>
