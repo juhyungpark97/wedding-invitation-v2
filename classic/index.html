@@ -77,7 +77,7 @@
     background: var(--theme); color: #fff; font-family: inherit; font-size: 14px;
     padding: 11px 34px; border-radius: 24px;
   }
-  .contacts { display: none; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+  .contacts { display: none; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 22px; }
   .contacts.open { display: grid; }
   .contact-card { background: #fff6f6; border: 1px solid var(--line); border-radius: 14px; padding: 16px 10px; }
   .contact-card .who { font-size: 12px; color: var(--ink-soft); }
@@ -234,7 +234,7 @@
   }
   #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
-<link rel="preload" as="image" href="../photos/main.webp" />
+<link rel="preload" as="image" href="../photos/main2.webp" />
 </head>
 <body>
 <audio id="bgm" src="../music/classic.m4a" loop preload="none"></audio>
@@ -247,7 +247,7 @@
     <div class="wedding-date" id="coverDate"></div>
     <div class="day-of-week" id="coverDow"></div>
     <div class="image-wrapper">
-      <img src="../photos/main.webp" alt="박주형과 김수영" />
+      <img src="../photos/main2.webp" alt="박주형과 김수영" />
     </div>
     <div class="subtitle">Save the date for the wedding of</div>
     <div class="names">
@@ -355,7 +355,7 @@
 
   <!-- 공유 -->
   <section class="card share-card fade">
-    <button class="share-btn" id="shareBtn">🔗 청첩장 링크 복사하기</button>
+    <button class="share-btn" id="shareBtn">📤 청첩장 공유하기</button>
     <p class="footer-names" id="footerNames"></p>
     <p class="bgm-credit">BGM: Echoes of Home — Scott Buckley (scottbuckley.com.au) / CC BY 4.0</p>
   </section>
@@ -377,6 +377,7 @@ const CONFIG = {
 
   venue: {
     name: "이라운지웨딩홀 서울대점",
+    phone: "02-875-7761",
     addr: "서울특별시 관악구 관악로 1, 서울대학교 엔지니어하우스 310동",
     mapQuery: "서울특별시 관악구 관악로 1, 서울대학교 엔지니어하우스 310동",           // 지도 앱 검색어
   },
@@ -478,17 +479,16 @@ $("coverInfo").textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.g
 $("coverPlace").textContent = CONFIG.venue.name;
 $("footerNames").textContent = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name}의 결혼식에 초대합니다`;
 
-/* 연락처가 입력된 경우에만 연락 버튼 표시 */
-const contactPeople = [["신랑", CONFIG.groom], ["신부", CONFIG.bride]].filter(([, person]) => person.phone);
+/* 연락하기: 예식장 전화번호를 바로 연결 */
+const contactPeople = [["예식장", CONFIG.venue]].filter(([, person]) => person.phone);
 if (contactPeople.length) {
   $("contactToggle").addEventListener("click", () => $("contacts").classList.toggle("open"));
   $("contacts").innerHTML = contactPeople.map(([who, person]) => `
     <div class="contact-card">
-      <p class="who">${who}</p>
+      <p class="who">${who} 문의</p>
       <p class="name">${person.name}</p>
       <div class="btns">
-        <a href="tel:${person.phone}" aria-label="${who}에게 전화">📞</a>
-        <a href="sms:${person.phone}" aria-label="${who}에게 문자">✉️</a>
+        <a href="tel:${person.phone}" aria-label="${who}에 전화하기">📞</a>
       </div>
     </div>`).join("");
 } else {
@@ -584,7 +584,22 @@ document.addEventListener("click", (e) => {
   const btn = e.target.closest(".copy-btn");
   if (btn) copyText(btn.dataset.copy, "계좌번호가 복사되었습니다");
 });
-$("shareBtn").addEventListener("click", () => copyText(location.href, "청첩장 링크가 복사되었습니다"));
+$("shareBtn").addEventListener("click", async () => {
+  const shareData = {
+    title: document.title,
+    text: "박주형 ♥ 김수영 결혼식에 초대합니다",
+    url: "https://juhyungpark97.github.io/",
+  };
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== "AbortError") await copyText(shareData.url, "링크가 복사되었습니다");
+    }
+  } else {
+    await copyText(shareData.url, "링크가 복사되었습니다");
+  }
+});
 
 /* 배경 음악 */
 (() => {
