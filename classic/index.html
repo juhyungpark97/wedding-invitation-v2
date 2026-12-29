@@ -447,7 +447,6 @@ const CONFIG = {
     }
   }
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let petals = [];
   const resize = () => {
     canvas.width = window.innerWidth;
@@ -561,7 +560,7 @@ tick(); setInterval(tick, 1000);
 
 /* 오시는 길 */
 $("venueName").textContent = CONFIG.venue.name;
-$("venueAddr").textContent = CONFIG.venue.addr;
+$("venueAddr").innerHTML = CONFIG.venue.addr.replace(", ", ",<br />");
 const q = encodeURIComponent(CONFIG.venue.mapQuery);
 document.querySelector(".map-embed").src = `https://maps.google.com/maps?q=${q}&hl=ko&z=16&output=embed`;
 $("mapKakao").href = `https://map.kakao.com/link/search/${q}`;
